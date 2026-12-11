@@ -185,18 +185,5 @@ src="https://www.facebook.com/tr?id=1344767364423547&ev=PageView&noscript=1"
       <div class="item"><div class="num">3</div><div><b>Get every update</b><span>Posts land in Telegram as they're shared</span></div></div>
     </div>
   </main>
-
-<script>
-  // Fire a Lead event when someone taps Join, then open Telegram.
-  document.getElementById('join').addEventListener('click', function (e) {
-    var url = this.href;
-    var go = function () { window.location.href = url; };
-    if (window.fbq) {
-      e.preventDefault();
-      fbq('track', 'Lead', { content_name: 'The DRS Room Telegram' });
-      setTimeout(go, 300); // short delay so the event is sent before leaving
-    }
-  });
-</script>
 </body>
 </html>
