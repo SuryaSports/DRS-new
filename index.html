@@ -19,11 +19,12 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1344767364423547');
+fbq('set', 'autoConfig', false, '1511921047539297');
+fbq('init', '1511921047539297');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1344767364423547&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1511921047539297&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
 
@@ -185,5 +186,16 @@ src="https://www.facebook.com/tr?id=1344767364423547&ev=PageView&noscript=1"
       <div class="item"><div class="num">3</div><div><b>Get every update</b><span>Posts land in Telegram as they're shared</span></div></div>
     </div>
   </main>
+  <script>
+  // Wait 0.6s before opening Telegram so the pixel event can finish sending
+  document.querySelector('#join').addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var link = this;
+    link.style.pointerEvents = 'none'; // a double tap must not count twice
+    setTimeout(function () { location.href = link.href; }, 600);
+    setTimeout(function () { link.style.pointerEvents = ''; }, 3000);
+  });
+  </script>
 </body>
 </html>
